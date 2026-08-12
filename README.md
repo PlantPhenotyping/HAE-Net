@@ -2,6 +2,8 @@
 
 Official implementation of **HAE-Net: A Hierarchy-Aware Enhanced Method for 3D Panoptic Segmentation in Orchard Scenes**.
 
+![alt text](figure/method.jpg)
+
 HAE-Net performs three related point-cloud segmentation tasks jointly:
 
 - semantic segmentation of orchard components;
