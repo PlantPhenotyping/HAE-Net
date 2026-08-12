@@ -1,0 +1,13 @@
+click
+fsspec[http]>2021.06.0
+hdbscan
+lightning-utilities>=0.4.2
+matplotlib
+open3d==0.19.0
+packaging>=17.1
+PyYAML
+scipy
+tensorboard
+torchmetrics==1.4.1
+tqdm
+typing-extensions>=4.0

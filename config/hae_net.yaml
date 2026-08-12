@@ -1,0 +1,110 @@
+# Default configuration for HAE-Net on HOPS.
+
+experiment:
+  id: "hae_net"
+  description: "HAE-Net with HFE, CDAG, and HCL"
+  seed: 42
+
+data:
+  path: "data/HOPS"
+  train_split: "train"
+  val_split: "val"
+  test_split: "test"
+
+network:
+  backbone: "MinkUNet14A"
+  in_channels: 3
+  tanh: true
+  embeddings_only: false
+
+  hfe:
+    enabled: true
+    reduction: 4
+    global_branch:
+      dilation: 4
+      use_global_pool: true
+      channel_reduction: 4
+    semantic_branch:
+      dilations: [1, 2, 3]
+      use_multiscale: true
+    local_branch:
+      dilation: 1
+      use_edge_enhance: true
+
+  cdag:
+    enabled: true
+    spatial_gate:
+      enabled: true
+      intermediate_channels: null
+    channel_attention:
+      enabled: true
+      reduction: 4
+    multiscale_attention:
+      enabled: true
+    pixel_attention:
+      enabled: true
+    apply_to:
+      semantic_decoder: true
+      tree_decoder: true
+      instance_decoder: true
+
+tasks:
+  semantic_segmentation:
+    n_classes: 6
+    ignore_idx: 0
+    stuff_ids: [1, 2, 5]
+    things_ids: [3, 4]
+  instance_segmentation:
+    variance: 0.01
+    fg_classes: [3, 4]
+  tree_segmentation:
+    variance: 0.5
+
+loss:
+  hcl:
+    enabled: true
+    weight: 0.1
+
+train:
+  max_epoch: 500
+  lr: 0.005
+  weight_decay: 0.01
+  batch_size: 1
+  n_gpus: 1
+  workers: 4
+  voxel_resolution: 0.003
+  overfit: false
+  early_stopping:
+    enabled: true
+    monitor: "Metrics_pqs/mpq"
+    patience: 50
+    warmup: 100
+
+transform:
+  scale:
+    min_factor: 0.8
+    max_factor: 1.2
+  rotation:
+    max_x: 15
+    max_y: 15
+    max_z: 180
+  shear:
+    max_factor: 0.2
+  downsample:
+    min_ratio: 0.6
+    max_ratio: 1.0
+  color:
+    contrast: [0.8, 1.2]
+    brightness: 0.2
+    hue: 0.15
+    saturation: 0.15
+
+val:
+  min_n_points_fruit: 60
+  min_n_points_trunk: 250
+  min_n_points_tree: 1000
+  pq_from_epoch: 50
+
+test:
+  dump_metrics: true
+
