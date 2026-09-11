@@ -133,4 +133,13 @@ This implementation was developed from the official [HAPT3D](https://github.com/
 
 ## Citation
 
-Citation information for HAE-Net will be added after publication.
+```latex
+@article{ZHANG2026100273,
+title = {HAE-Net: A Hierarchy-Aware Enhanced Method for 3D Panoptic Segmentation in Orchard Scenes},
+journal = {Plant Phenomics},
+pages = {100273},
+year = {2026},
+issn = {2643-6515},
+doi = {https://doi.org/10.1016/j.plaphe.2026.100273},
+}
+```
